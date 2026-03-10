@@ -1,0 +1,53 @@
+
+
+REFAKTORISERING:
+Steg 0: 
+Kör och se till att alla knappar och funktioner från uppgift 1 fungerar. Gör tester för att se om kod är generaliserad.
+
+Steg 1:
+Minska beroende av Car. 
+Lägg till interfaces för att minska beroende. 
+
+RenderableCar { getX(), getY(), getModelName() }
+Collidable { getX(), getY(), getCurrentSpeed(), getDirection() }
+
+
+lägg till getX()/getY() wrappers
+
+Steg 2:
+Ändra Drawpanel så det beror på RenderableCar
+DRAWPANEL INTE LÄNGE BEROENDE AV SKICKAD INFO
+List<Car> -> List<RenderableCar>
+Uppdatera loopen med car.getX(), car.getY(), car.getModelName()
+ 
+
+Steg 3: Skapa application pattern inteface Carfunctions
+Ge den kommandon för gränssnitten gas(int), brake(int), startAll(), stopAll(), turboOn(), turboOff(), liftBed(), lowerBed()
+Carcontroller implements intefacet
+Carview tar nu carfunctions istället för carcontroller
+Uppdatera alla action listeners
+
+Steg 4:
+Ändra koden i Generalcollisionbehavior så att den använder Collidable interface.
+Ändra så att GCB och funktionerna i Carfunctions är beroende av car.getname
+
+Steg 5: Simulation Engine
+Skapa en simulation engine-klass
+Flytta in arraylistorna och kollision från carcontroller
+flytta metoderna från timerlistener och skapa metoden tick() av dessa i engine. timerlistener kallar på tick från engine.
+Behåll repaint än så länge(ska bort efter 6)
+
+
+
+Steg 6: Introducera observer till repaint.
+
+
+Skapa interface SimulationObserver() med void onSimulationUpdated() som drawpanel implementerar
+oSU kallar repaint
+
+Lägg till funktionerna addObs/remObs i Simulation engine. 
+Lägg till notifyObservers för att notifiera drawpanel i detta fall
+
+ta bort repaint och frame från carcontroller.
+
+
